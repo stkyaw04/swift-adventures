@@ -54,8 +54,12 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // subexpressions. (For example, your solution should say `appTheme.backgroundColor`
             // once.) You can achieve this by creating multiple intermediate variables, just like
             // `x` in the example above.
-
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            
+            if let unwrapped = user.avatar?.style.backgroundColor {
+                return unwrapped
+            } else {
+                return appTheme.backgroundColor
+            }
 
             // Remember to run the tests when you have completed each step!
         },
@@ -104,7 +108,18 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     –––––––––––––––––––––––
             //     return secondVariable
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let userAvatar: StyledImage
+            if let unwrapped = user.avatar {
+                userAvatar = unwrapped
+            } else {
+                return appTheme.backgroundColor
+            }
+            
+            if let unwrapped = userAvatar.style.backgroundColor {
+                return unwrapped
+            } else {
+                return appTheme.backgroundColor
+            }
 
             // (You may find that this step is tricky to unpuzzle. The solution is not so terrible,
             // but it’s easy to get tangled up looking for it! For the problems students most
@@ -137,7 +152,20 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here, and remove all the optional binding.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let userAvatar: StyledImage
+            switch user.avatar {
+                case .some(let avatar):
+                    userAvatar = avatar
+                    switch avatar.style.backgroundColor {
+                        case .some(let color):
+                            return color
+                        case .none:
+                            return appTheme.backgroundColor
+                    }
+                case .none:
+                    return appTheme.backgroundColor
+                }
+
 
             // (You’re remembering to rerun the tests after each step, right?)
         },
