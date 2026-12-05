@@ -108,18 +108,35 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     –––––––––––––––––––––––
             //     return secondVariable
 
-            let userAvatar: StyledImage
-            if let unwrapped = user.avatar {
-                userAvatar = unwrapped
+//            let userAvatar: StyledImage
+//            if let unwrapped = user.avatar {
+//                userAvatar = unwrapped
+//            } else {
+//                return appTheme.backgroundColor
+//            }
+//            
+//            if let unwrapped = userAvatar.style.backgroundColor {
+//                return unwrapped
+//            } else {
+//                return appTheme.backgroundColor
+//            }
+            
+            let userAvatarColor: Color?
+            if let avatar = user.avatar {
+                userAvatarColor = avatar.style.backgroundColor
             } else {
-                return appTheme.backgroundColor
+                userAvatarColor = nil
             }
             
-            if let unwrapped = userAvatar.style.backgroundColor {
-                return unwrapped
+            let bgColor: Color?
+            if let customColor = userAvatarColor {
+                bgColor = customColor
             } else {
-                return appTheme.backgroundColor
+                bgColor = appTheme.backgroundColor
             }
+            
+            return bgColor
+            
 
             // (You may find that this step is tricky to unpuzzle. The solution is not so terrible,
             // but it’s easy to get tangled up looking for it! For the problems students most
@@ -178,7 +195,23 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // say .none instead of Optional.none if Swift can already infer that it’s an Optional
             // from context, but for this exercise, we’re spelling everything out in full!)
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            // I don't think I did the previous iterations as intended so I switched it up to follow this
+            let x: Optional<Color>
+                switch user.avatar {
+                    case Optional.some(let avatar):
+                        x = avatar.style.backgroundColor
+                    case Optional.none:
+                        x = Optional.none
+                }
+
+            switch x {
+                case Optional.some(let color):
+                    return color
+                case Optional.none:
+                    return appTheme.backgroundColor
+            }
+            
+            
         },
 
         "Step 5: Make implicit optional wrapping explicit": {
@@ -207,7 +240,20 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here and remove Swift’s automatic Optional wrapping.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let x: Optional<Color>
+                switch user.avatar {
+                    case Optional.some(let avatar):
+                        x = Optional.some(avatar.style.backgroundColor)
+                    case Optional.none:
+                        x = Optional.none
+                }
+
+            switch x {
+                case Optional.some(let color):
+                    return color
+                case Optional.none:
+                    return appTheme.backgroundColor
+            }
         },
 
         "Step 6: Verify desugaring using FakeOptional": { try { () -> FakeOptional<Color> in  // 🚨 DO NOT MODIFY THIS LINE! It ensures that you are returning a FakeOptional.
