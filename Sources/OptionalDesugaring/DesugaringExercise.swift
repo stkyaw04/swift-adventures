@@ -254,15 +254,15 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
                 case Optional.some(let avatar):
                     userAvatarColor = avatar.style.backgroundColor
                 case Optional.none:
-                    userAvatarColor = nil
+                    userAvatarColor = Optional.none
             }
             
             let bgColor: Optional<Color>
             switch userAvatarColor {
                 case Optional.some(let color):
-                    bgColor = color
+                    bgColor = Optional.some(color)
                 case Optional.none:
-                    bgColor = Optional.some(appTheme.backgroundColor)
+                    bgColor = appTheme.backgroundColor
             }
             
             return bgColor
@@ -280,7 +280,7 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // the very end.
             //
             // Here's how:
-            //
+            // 
             // - Anywhere you use the type name Optional, replace it with FakeOptional.
             // - Anywhere you use the two model properties that return Optional, convert them to
             //   FakeOptional instead:
@@ -289,19 +289,22 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // After doing this, your code should still compile and all the tests should still pass.
 
-            let bgColor: FakeOptional<Color>
+            let userAvatarColor: FakeOptional<Color>
             switch user.avatar.fakeOptional {
-                case FakeOptional.some(let avatar):
-                switch avatar.style.backgroundColor.fakeOptional {
-                    case FakeOptional.some(let color):
-                    bgColor = color
-                    case FakeOptional.none:
-                        bgColor = appTheme.backgroundColor
-                    }
-                case FakeOptional.none:
-                    bgColor = appTheme.backgroundColor
+            case FakeOptional.some(let avatar):
+                userAvatarColor = avatar.style.backgroundColor.fakeOptional
+            case FakeOptional.none:
+                userAvatarColor = FakeOptional.none
             }
-           
+
+            let bgColor: FakeOptional<Color>
+            switch userAvatarColor {
+            case FakeOptional.some(let color):
+                bgColor = FakeOptional.some(color)
+            case FakeOptional.none:
+                bgColor = appTheme.backgroundColor.fakeOptional
+            }
+
             return bgColor
 
             // Run the tests one more time, and make sure it says:
